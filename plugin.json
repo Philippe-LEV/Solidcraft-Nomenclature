@@ -1,7 +1,7 @@
 {
   "id": "nomenclature",
   "name": "Nomenclature",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (page et place au choix).",
   "capabilities": [
     "commands@0.2",
@@ -106,13 +106,7 @@
           "x-solidcraft-sections": "collapsible",
           "x-solidcraft-submit-label": "Insérer la nomenclature",
           "properties": {
-            "drawing": {
-              "type": "string",
-              "title": "Mise en plan (vide = celle ouverte)",
-              "default": "",
-              "x-solidcraft-section": "Emplacement"
-            },
-            "page": {
+           "page": {
               "type": "integer",
               "title": "Page (feuille) n°",
               "default": 1,

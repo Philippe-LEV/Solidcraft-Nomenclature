@@ -1,7 +1,7 @@
 {
   "id": "nomenclature",
   "name": "Nomenclature",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (page et place au choix).",
   "capabilities": [
     "commands@0.2",
@@ -143,25 +143,45 @@
             },
             "x": {
               "type": "number",
-              "title": "Décalage horizontal depuis le coin (mm)",
+              "title": "Marge horizontale depuis le coin (mm)",
               "default": 0,
               "unit": "mm"
             },
             "y": {
               "type": "number",
-              "title": "Décalage vertical depuis le coin (mm)",
+              "title": "Marge verticale depuis le coin (mm)",
               "default": 0,
               "unit": "mm"
+            },
+            "language": {
+              "type": "string",
+              "title": "Langue des titres de colonnes",
+              "default": "fr",
+              "oneOf": [
+                {
+                  "const": "fr",
+                  "title": "Français"
+                },
+                {
+                  "const": "en",
+                  "title": "English"
+                }
+              ],
+              "x-solidcraft-section": "Colonnes du tableau"
             },
             "repere": {
               "type": "boolean",
               "title": "Repère",
-              "default": true,
-              "x-solidcraft-section": "Colonnes du tableau"
+              "default": true
             },
             "nom": {
               "type": "boolean",
               "title": "Nom",
+              "default": true
+            },
+            "quantite": {
+              "type": "boolean",
+              "title": "Quantité (Qté)",
               "default": true
             },
             "longueur": {
@@ -181,18 +201,13 @@
             },
             "materiau": {
               "type": "boolean",
-              "title": "Matériau",
+              "title": "Matière",
               "default": true
             },
             "description": {
               "type": "boolean",
               "title": "Description",
               "default": false
-            },
-            "quantite": {
-              "type": "boolean",
-              "title": "Quantité (Qté)",
-              "default": true
             },
             "renumber": {
               "type": "boolean",
@@ -202,7 +217,7 @@
             },
             "regrouper": {
               "type": "boolean",
-              "title": "Regrouper les pièces de même dimension et même matériau",
+              "title": "Regrouper les pièces de même dimension et même matière",
               "default": false
             },
             "replace": {
@@ -240,7 +255,7 @@
           "properties": {
             "material": {
               "type": "string",
-              "title": "Matériau (vide = celui des corps)",
+              "title": "Matière (vide = celle des corps)",
               "default": ""
             }
           },
@@ -299,7 +314,7 @@
                       "entry": "exclude-all"
                     },
                     {
-                      "label": "Changer le matériau…",
+                      "label": "Changer la matière…",
                       "icon": null,
                       "entry": "open-material"
                     },
@@ -338,6 +353,11 @@
                         "unit": null
                       },
                       {
+                        "key": "count",
+                        "label": "Qté",
+                        "unit": null
+                      },
+                      {
                         "key": "longueur",
                         "label": "Longueur",
                         "unit": null
@@ -354,17 +374,12 @@
                       },
                       {
                         "key": "material",
-                        "label": "Matériau",
+                        "label": "Matière",
                         "unit": null
                       },
                       {
                         "key": "description",
                         "label": "Description",
-                        "unit": null
-                      },
-                      {
-                        "key": "count",
-                        "label": "Qté",
                         "unit": null
                       }
                     ],

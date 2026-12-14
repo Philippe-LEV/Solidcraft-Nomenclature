@@ -8,7 +8,7 @@
   "min_app_version": "0.53.0",
   "summary": "Création de nomenclature pour les mises en plan : repère, nom, quantité, longueur, largeur, épaisseur, matière et description.",
   "description": "README.md",
-  "category": "drawings",
+  "category": "productivity",
   "tags": [
     "nomenclature",
     "bom",

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "nomenclature",
+  "name": "Nomenclature",
+  "kind": "plugin",
+  "version": "0.5.6",
+  "licence": "MIT",
+  "min_app_version": "0.53.0",
+  "summary": "Création de nomenclature pour les mises en plan : repère, nom, quantité, longueur, largeur, épaisseur, matière et description.",
+  "description": "README.md",
+  "category": "drawings",
+  "tags": [
+    "nomenclature",
+    "bom",
+    "drawing",
+    "mise-en-plan",
+    "woodwork",
+    "woodworking"
+  ],
+  "permissions": [
+    "commands:drawing",
+    "commands:inspect",
+    "commands:model"
+  ],
+  "files": [
+    {
+      "asset": "nomenclature.zip",
+      "role": "package"
+    },
+    {
+      "path": "preview.png",
+      "role": "image"
+    }
+  ]
+}

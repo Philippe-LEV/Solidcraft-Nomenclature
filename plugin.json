@@ -1,112 +1,36 @@
 {
-  "id": "nomenclature",
-  "name": "Nomenclature",
-  "version": "0.5.9",
-  "description": "Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (page et place au choix).",
+  "id": "cartouche",
+  "name": "Cartouche",
+  "version": "0.7.0",
+  "description": "Cartouche de mise en plan : échelle, unités, projection, auteur, date, page, titre ; français ou anglais ; en bas à droite.",
   "capabilities": [
     "commands@0.2",
-    "storage@0.1",
-    "ui@0.1",
     "forms@0.1"
   ],
   "runtime": {
-    "module": "nomenclature.wasm",
-    "data_format": 1,
+    "module": "cartouche.wasm",
     "commands": [
-      "assembly.bom",
-      "component.properties",
-      "component.metadata.set",
-      "storage.get",
-      "storage.set",
       "drawing.list",
       "drawing.open",
       "drawing.inspect",
-      "drawing.table.add",
-      "drawing.table.edit",
-      "drawing.table.inspect",
-      "drawing.table.delete"
+      "drawing.set",
+      "drawing.sheet.set"
     ],
     "entries": [
       {
-        "name": "analyse",
+        "name": "open",
         "effect": "edit",
         "input_schema": {
           "type": "object",
           "properties": {},
           "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/analyse.svg"
+          "x-solidcraft-icon": "icons/cartouche.svg"
         },
         "slots": [
           {
             "kind": "ribbon",
             "name": "Model",
-            "label": "Analyser les pièces"
-          }
-        ]
-      },
-      {
-        "name": "toggle",
-        "effect": "edit",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false
-        }
-      },
-      {
-        "name": "include-selected",
-        "effect": "edit",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/check.svg"
-        }
-      },
-      {
-        "name": "exclude-selected",
-        "effect": "edit",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/uncheck.svg"
-        }
-      },
-      {
-        "name": "include-all",
-        "effect": "edit",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/check-all.svg"
-        }
-      },
-      {
-        "name": "exclude-all",
-        "effect": "edit",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/uncheck-all.svg"
-        }
-      },
-      {
-        "name": "open-insert",
-        "effect": "read",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/insert.svg"
-        },
-        "slots": [
-          {
-            "kind": "ribbon",
-            "name": "Model",
-            "label": "Nomenclature en mise en plan"
+            "label": "Cartouche"
           }
         ]
       },
@@ -117,54 +41,62 @@
           "type": "object",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-sections": "collapsible",
-          "x-solidcraft-submit-label": "Insérer la nomenclature",
-          "x-solidcraft-icon": "icons/insert.svg",
+          "x-solidcraft-preview": false,
+          "x-solidcraft-submit-label": "Insérer le cartouche",
           "properties": {
-            "page": {
-              "type": "integer",
-              "title": "Page (feuille) n°",
-              "default": 1,
-              "minimum": 1,
-              "x-solidcraft-section": "Emplacement"
-            },
-            "position": {
+            "title": {
               "type": "string",
-              "title": "Position du tableau",
-              "default": "top_right",
+              "title": "Titre du plan (vide = nom de la mise en plan)",
+              "default": "",
+              "x-solidcraft-section": "Contenu du cartouche"
+            },
+            "author": {
+              "type": "string",
+              "title": "Nom du créateur du plan",
+              "default": ""
+            },
+            "date": {
+              "type": "string",
+              "title": "Date de création (JJ/MM/AAAA, à saisir)",
+              "default": ""
+            },
+            "version": {
+              "type": "string",
+              "title": "Version (ex. A, 1.0)",
+              "default": ""
+            },
+            "designation_label": {
+              "type": "string",
+              "title": "Nommer la page",
+              "default": "empty",
               "oneOf": [
                 {
-                  "const": "top_right",
-                  "title": "Coin haut droit"
+                  "const": "assembly",
+                  "title": "Ensemble"
                 },
                 {
-                  "const": "top_left",
-                  "title": "Coin haut gauche"
+                  "const": "sub_assembly",
+                  "title": "Sous-ensemble"
                 },
                 {
-                  "const": "bottom_right",
-                  "title": "Coin bas droit"
+                  "const": "part",
+                  "title": "Pièce(s)"
                 },
                 {
-                  "const": "bottom_left",
-                  "title": "Coin bas gauche"
+                  "const": "empty",
+                  "title": "Laisser vide"
                 }
-              ]
+              ],
+              "x-solidcraft-section": "Contenu de la page"
             },
-            "x": {
-              "type": "number",
-              "title": "Marge horizontale depuis le coin (mm)",
-              "default": 0,
-              "unit": "mm"
-            },
-            "y": {
-              "type": "number",
-              "title": "Marge verticale depuis le coin (mm)",
-              "default": 0,
-              "unit": "mm"
+            "designation": {
+              "type": "string",
+              "title": "Nom sur la page (vide = garder le nom déjà posé)",
+              "default": ""
             },
             "language": {
               "type": "string",
-              "title": "Langue des titres de colonnes",
+              "title": "Langue du cartouche",
               "default": "fr",
               "oneOf": [
                 {
@@ -175,230 +107,72 @@
                   "const": "en",
                   "title": "English"
                 }
-              ],
-              "x-solidcraft-section": "Colonnes du tableau"
+              ]
             },
-            "repere": {
-              "type": "boolean",
-              "title": "Repère",
-              "default": true
-            },
-            "nom": {
-              "type": "boolean",
-              "title": "Nom",
-              "default": true
-            },
-            "quantite": {
-              "type": "boolean",
-              "title": "Quantité (Qté)",
-              "default": true
-            },
-            "longueur": {
-              "type": "boolean",
-              "title": "Longueur",
-              "default": true
-            },
-            "largeur": {
-              "type": "boolean",
-              "title": "Largeur",
-              "default": true
-            },
-            "epaisseur": {
-              "type": "boolean",
-              "title": "Épaisseur",
-              "default": true
-            },
-            "materiau": {
-              "type": "boolean",
-              "title": "Matière",
-              "default": true
-            },
-            "description": {
-              "type": "boolean",
-              "title": "Description",
-              "default": false
-            },
-            "renumber": {
-              "type": "boolean",
-              "title": "Repères 1, 2, 3… sans trou (pièces cochées)",
-              "default": false,
-              "x-solidcraft-section": "Options"
-            },
-            "regrouper": {
-              "type": "boolean",
-              "title": "Regrouper les pièces de même dimension et même matière",
-              "default": false
-            },
-            "replace": {
-              "type": "boolean",
-              "title": "Remplacer le tableau déjà inséré",
-              "default": true
-            }
-          },
-          "x-solidcraft-preview": false
-        }
-      },
-      {
-        "name": "open-material",
-        "effect": "read",
-        "input_schema": {
-          "type": "object",
-          "properties": {},
-          "x-solidcraft-dialog": false,
-          "x-solidcraft-icon": "icons/material.svg"
-        }
-      },
-      {
-        "name": "set-material",
-        "effect": "edit",
-        "input_schema": {
-          "type": "object",
-          "additionalProperties": true,
-          "x-solidcraft-submit-label": "Appliquer",
-          "x-solidcraft-icon": "icons/material.svg",
-          "properties": {
-            "material": {
+            "units": {
               "type": "string",
-              "title": "Matière (vide = celle des corps)",
+              "title": "Dimensions en",
+              "default": "mm",
+              "oneOf": [
+                {
+                  "const": "mm",
+                  "title": "mm"
+                },
+                {
+                  "const": "cm",
+                  "title": "cm"
+                },
+                {
+                  "const": "m",
+                  "title": "m"
+                },
+                {
+                  "const": "in",
+                  "title": "in (pouces)"
+                }
+              ]
+            },
+            "projection": {
+              "type": "string",
+              "title": "Projection (symbole)",
+              "default": "keep",
+              "oneOf": [
+                {
+                  "const": "keep",
+                  "title": "Garder celle de la mise en plan"
+                },
+                {
+                  "const": "first",
+                  "title": "Premier dièdre (européenne)"
+                },
+                {
+                  "const": "third",
+                  "title": "Troisième dièdre (américaine)"
+                }
+              ]
+            },
+            "all_pages": {
+              "type": "boolean",
+              "title": "Toutes les pages",
+              "default": true,
+              "x-solidcraft-section": "Emplacement"
+            },
+            "page": {
+              "type": "integer",
+              "title": "Page n° (si « Toutes les pages » est décoché)",
+              "default": 1,
+              "minimum": 1
+            },
+            "drawing": {
+              "type": "string",
+              "title": "Mise en plan (vide = celle ouverte)",
               "default": ""
             }
           },
-          "x-solidcraft-preview": false
+          "x-solidcraft-icon": "icons/cartouche.svg"
         }
       }
     ],
-    "ui": {
-      "ui_version": 1,
-      "panels": [
-        {
-          "id": "nomenclature",
-          "title": "Nomenclature",
-          "zones": [
-            "right",
-            "bottom"
-          ],
-          "layout": {
-            "root": 0,
-            "nodes": [
-              {
-                "widget": {
-                  "group": [
-                    1,
-                    2,
-                    3
-                  ]
-                }
-              },
-              {
-                "widget": {
-                  "toolbar": [
-                    {
-                      "label": "Actualiser",
-                      "icon": "drawing_update",
-                      "entry": "analyse"
-                    },
-                    {
-                      "label": "Cocher la sélection",
-                      "icon": "drawing_check",
-                      "entry": "include-selected"
-                    },
-                    {
-                      "label": "Décocher la sélection",
-                      "icon": "close",
-                      "entry": "exclude-selected"
-                    },
-                    {
-                      "label": "Tout cocher",
-                      "icon": null,
-                      "entry": "include-all"
-                    },
-                    {
-                      "label": "Tout décocher",
-                      "icon": null,
-                      "entry": "exclude-all"
-                    },
-                    {
-                      "label": "Changer la matière…",
-                      "icon": "material",
-                      "entry": "open-material"
-                    },
-                    {
-                      "label": "Insérer dans la mise en plan…",
-                      "icon": "drawing_parts_list",
-                      "entry": "open-insert"
-                    }
-                  ]
-                }
-              },
-              {
-                "widget": {
-                  "text": "Double-clic sur une pièce : la cocher ou la décocher ([x] = dans la nomenclature). Dimensions en mm."
-                }
-              },
-              {
-                "widget": {
-                  "table": {
-                    "bind": "/parts",
-                    "row_id": "id",
-                    "columns": [
-                      {
-                        "key": "inc",
-                        "label": "Incl.",
-                        "unit": null
-                      },
-                      {
-                        "key": "item",
-                        "label": "Repère",
-                        "unit": null
-                      },
-                      {
-                        "key": "name",
-                        "label": "Nom",
-                        "unit": null
-                      },
-                      {
-                        "key": "count",
-                        "label": "Qté",
-                        "unit": null
-                      },
-                      {
-                        "key": "longueur",
-                        "label": "Longueur",
-                        "unit": null
-                      },
-                      {
-                        "key": "largeur",
-                        "label": "Largeur",
-                        "unit": null
-                      },
-                      {
-                        "key": "epaisseur",
-                        "label": "Épaisseur",
-                        "unit": null
-                      },
-                      {
-                        "key": "material",
-                        "label": "Matière",
-                        "unit": null
-                      },
-                      {
-                        "key": "description",
-                        "label": "Description",
-                        "unit": null
-                      }
-                    ],
-                    "select": "multi",
-                    "on_select": null,
-                    "on_edit": "toggle"
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ],
-      "workspaces": []
-    },
     "limits": {
       "fuel": 2000000000,
       "memory_mib": 32,

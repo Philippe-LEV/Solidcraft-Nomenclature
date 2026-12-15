@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "id": "nomenclature",
-  "name": "Nomenclature",
+  "id": "cartouche",
+  "name": "Cartouche",
   "kind": "plugin",
-  "version": "0.5.9",
+  "version": "0.7.0",
   "licence": "MIT",
   "min_app_version": "0.53.0",
-  "summary": "Création de nomenclature pour les mises en plan : repère, nom, quantité, longueur, largeur, épaisseur, matière et description.",
+  "summary": "Création et insertion de cartouche personnalisé pour les mises en plan SolidCraft.",
   "description": "README.md",
   "category": "productivity",
   "tags": [
-    "nomenclature",
-    "bom",
+    "cartouche",
+    "title-block",
     "drawing",
     "mise-en-plan",
     "woodwork",
@@ -24,7 +24,7 @@
   ],
   "files": [
     {
-      "asset": "nomenclature.zip",
+      "asset": "cartouche.zip",
       "role": "package"
     },
     {

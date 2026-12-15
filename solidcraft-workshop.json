@@ -3,7 +3,7 @@
   "id": "nomenclature",
   "name": "Nomenclature",
   "kind": "plugin",
-  "version": "0.5.6",
+  "version": "0.5.9",
   "licence": "MIT",
   "min_app_version": "0.53.0",
   "summary": "Création de nomenclature pour les mises en plan : repère, nom, quantité, longueur, largeur, épaisseur, matière et description.",

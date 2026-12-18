@@ -1,7 +1,7 @@
 {
   "id": "nomenclature",
   "name": "Nomenclature",
-  "version": "0.7.0",
+  "version": "0.12.0",
   "description": "Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (page et place au choix).",
   "capabilities": [
     "commands@0.2",
@@ -15,6 +15,7 @@
     "commands": [
       "assembly.bom",
       "assembly.bom.item.set",
+      "assembly.bom.renumber",
       "component.properties",
       "component.metadata.set",
       "storage.get",
@@ -232,12 +233,12 @@
             },
             "regrouper": {
               "type": "boolean",
-              "title": "Regrouper les pièces de même dimension et même matière",
+              "title": "Regrouper les pièces de même nom, dimension et matière",
               "default": false
             },
             "replace": {
               "type": "boolean",
-              "title": "Remplacer le tableau déjà inséré",
+              "title": "Remplacer le tableau déjà inséré sur cette page",
               "default": true
             }
           },
@@ -278,7 +279,7 @@
       "panels": [
         {
           "id": "nomenclature",
-          "title": "Nomenclature",
+          "title": "Sélection des pièces",
           "zones": [
             "right",
             "bottom"

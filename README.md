@@ -17,6 +17,7 @@ Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (
 3. Au besoin, cliquez sur **Changer la matière…** (laisser vide reprend la matière des corps).
 4. Cliquez sur **Insérer dans la mise en plan…** ou **Nomenclature en mise en plan** (onglet **Model**).
 5. Réglez la mise en plan (vide = celle ouverte), la page, le coin, les marges horizontale/verticale en mm et la langue des colonnes (**Français** ou **English**), puis validez avec **Insérer la nomenclature**.
+6. Un panneau ancrer reste visible si besoin
 
 ## Colonnes disponibles
 

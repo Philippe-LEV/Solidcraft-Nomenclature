@@ -1,7 +1,7 @@
 {
   "id": "nomenclature",
   "name": "Nomenclature",
-  "version": "0.12.0",
+  "version": "0.13.1",
   "description": "Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (page et place au choix).",
   "capabilities": [
     "commands@0.2",
@@ -164,6 +164,7 @@
               "default": 0,
               "unit": "mm"
             },
+            "row_height": {"type": "number", "title": "Hauteur des lignes (mm), texte ajusté", "default": 7, "minimum": 5, "maximum": 20, "unit": "mm"},
             "language": {
               "type": "string",
               "title": "Langue des titres de colonnes",
@@ -218,6 +219,11 @@
             "description": {
               "type": "boolean",
               "title": "Description",
+              "default": false
+            },
+            "unites": {
+              "type": "boolean",
+              "title": "Unité (mm) dans les titres des dimensions",
               "default": false
             },
             "renumber": {

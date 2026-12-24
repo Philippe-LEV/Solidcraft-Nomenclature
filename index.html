@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomenclature, plugin pour SolidCraft</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--sheet:#fff;--ink:#16222e;--soft:#526273;--line:#1f4e79;--tint:#e3ecf5}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1720;--sheet:#16212c;--ink:#e4ecf3;--soft:#9fb1c2;--line:#7fb2e0;--tint:#1d2e40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;padding:24px 12px}
+main{max-width:860px;margin:auto;background:var(--sheet);border:2px solid var(--line);padding:clamp(18px,5vw,48px)}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0;line-height:1.1;color:var(--line)}
+h2{margin:2.2em 0 .6em;font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{font-size:1.15rem;color:var(--soft);max-width:60ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap}
+th{background:var(--tint)}
+caption{caption-side:bottom;text-align:left;color:var(--soft);font-size:.85rem;padding-top:6px}
+li{margin:.3em 0}
+code{background:var(--tint);padding:1px 5px}
+footer{margin-top:3em}
+footer td{white-space:normal}
+footer small{display:block;color:var(--soft)}
+</style></head><body><main>
+<h1>Nomenclature</h1>
+<p class="lead">Un plugin SolidCraft qui dresse la liste des pièces d’un assemblage et l’insère dans la mise en plan. Vous choisissez les pièces, les colonnes, la page et la place du tableau.</p>
+<div class="scroll"><table><caption>Exemple de tableau (données fictives, dimensions en mm).</caption><thead><tr><th>Repère</th><th>Nom</th><th>Qté</th><th>Longueur</th><th>Largeur</th><th>Épaisseur</th><th>Matière</th></tr></thead><tbody><tr><td>1</td><td>Côté</td><td>2</td><td>720</td><td>400</td><td>18</td><td>Chêne</td></tr><tr><td>2</td><td>Tablette</td><td>3</td><td>564</td><td>380</td><td>18</td><td>Chêne</td></tr><tr><td>3</td><td>Fond</td><td>1</td><td>720</td><td>600</td><td>8</td><td>Contreplaqué</td></tr></tbody></table></div>
+<h2>Fonctions</h2><ul>
+<li>Analyse des pièces de l’assemblage.</li>
+<li>Pièces à cocher une par une, par sélection ou toutes ensemble.</li>
+<li>Affectation d’une matière, ou reprise de celle des corps.</li>
+<li>Regroupement des pièces de même nom, mêmes dimensions et même matière.</li>
+<li>Repères renumérotés sans trou, avec report possible sur les pièces du modèle.</li>
+<li>Titres de colonnes en français ou en anglais.</li></ul>
+<h2>Installation</h2><ol>
+<li>Téléchargez le dépôt (bouton <code>Code</code>, puis <code>Download ZIP</code>) et décompressez-le.</li>
+<li>Gardez ensemble <code>plugin.json</code>, <code>nomenclature.wasm</code> et le dossier <code>icons</code>.</li>
+<li>Ajoutez ce dossier depuis le gestionnaire de plugins de SolidCraft.</li></ol>
+<h2>Utilisation</h2><ol>
+<li>Dans le ruban <code>Model</code>, cliquez sur <code>Analyser les pièces</code>.</li>
+<li>Cochez les pièces à inclure.</li>
+<li>Cliquez sur <code>Nomenclature en mise en plan</code>.</li>
+<li>Réglez les options, puis cliquez sur <code>Insérer la nomenclature</code>.</li></ol>
+<h2>Options d’insertion</h2>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Choix</th><th>Par défaut</th></tr></thead><tbody><tr><td>Page (feuille)</td><td>Numéro de page</td><td>1</td></tr><tr><td>Position</td><td>Un des quatre coins</td><td>Haut droit</td></tr><tr><td>Marges</td><td>Horizontale et verticale, en mm</td><td>0 mm</td></tr><tr><td>Hauteur des lignes</td><td>5 à 20 mm</td><td>7 mm</td></tr><tr><td>Colonne Description</td><td>Oui ou non</td><td>Non</td></tr><tr><td>Unité (mm) dans les titres</td><td>Oui ou non</td><td>Non</td></tr><tr><td>Remplacer le tableau de la page</td><td>Oui ou non</td><td>Oui</td></tr></tbody></table></div>
+<footer><div class="scroll"><table><tbody><tr><td><small>Auteur</small>Philippe LEVEQUE</td><td><small>Année</small>2026</td><td><small>Licence</small>MIT</td><td><small>Version</small>0.13.1</td></tr></tbody></table></div>
+<p><small>© 2026 Philippe LEVEQUE. Distribué sous licence MIT.</small></p></footer>
+</main></body></html>

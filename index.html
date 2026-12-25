@@ -1,48 +1,319 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomenclature, plugin pour SolidCraft</title>
-<style>
-:root{color-scheme:light;--bg:#eef1f4;--sheet:#fff;--ink:#16222e;--soft:#526273;--line:#1f4e79;--tint:#e3ecf5}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1720;--sheet:#16212c;--ink:#e4ecf3;--soft:#9fb1c2;--line:#7fb2e0;--tint:#1d2e40}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;padding:24px 12px}
-main{max-width:860px;margin:auto;background:var(--sheet);border:2px solid var(--line);padding:clamp(18px,5vw,48px)}
-h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:0;line-height:1.1;color:var(--line)}
-h2{margin:2.2em 0 .6em;font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:4px}
-.lead{font-size:1.15rem;color:var(--soft);max-width:60ch}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap}
-th{background:var(--tint)}
-caption{caption-side:bottom;text-align:left;color:var(--soft);font-size:.85rem;padding-top:6px}
-li{margin:.3em 0}
-code{background:var(--tint);padding:1px 5px}
-footer{margin-top:3em}
-footer td{white-space:normal}
-footer small{display:block;color:var(--soft)}
-</style></head><body><main>
-<h1>Nomenclature</h1>
-<p class="lead">Un plugin SolidCraft qui dresse la liste des pièces d’un assemblage et l’insère dans la mise en plan. Vous choisissez les pièces, les colonnes, la page et la place du tableau.</p>
-<div class="scroll"><table><caption>Exemple de tableau (données fictives, dimensions en mm).</caption><thead><tr><th>Repère</th><th>Nom</th><th>Qté</th><th>Longueur</th><th>Largeur</th><th>Épaisseur</th><th>Matière</th></tr></thead><tbody><tr><td>1</td><td>Côté</td><td>2</td><td>720</td><td>400</td><td>18</td><td>Chêne</td></tr><tr><td>2</td><td>Tablette</td><td>3</td><td>564</td><td>380</td><td>18</td><td>Chêne</td></tr><tr><td>3</td><td>Fond</td><td>1</td><td>720</td><td>600</td><td>8</td><td>Contreplaqué</td></tr></tbody></table></div>
-<h2>Fonctions</h2><ul>
-<li>Analyse des pièces de l’assemblage.</li>
-<li>Pièces à cocher une par une, par sélection ou toutes ensemble.</li>
-<li>Affectation d’une matière, ou reprise de celle des corps.</li>
-<li>Regroupement des pièces de même nom, mêmes dimensions et même matière.</li>
-<li>Repères renumérotés sans trou, avec report possible sur les pièces du modèle.</li>
-<li>Titres de colonnes en français ou en anglais.</li></ul>
-<h2>Installation</h2><ol>
-<li>Téléchargez le dépôt (bouton <code>Code</code>, puis <code>Download ZIP</code>) et décompressez-le.</li>
-<li>Gardez ensemble <code>plugin.json</code>, <code>nomenclature.wasm</code> et le dossier <code>icons</code>.</li>
-<li>Ajoutez ce dossier depuis le gestionnaire de plugins de SolidCraft.</li></ol>
-<h2>Utilisation</h2><ol>
-<li>Dans le ruban <code>Model</code>, cliquez sur <code>Analyser les pièces</code>.</li>
-<li>Cochez les pièces à inclure.</li>
-<li>Cliquez sur <code>Nomenclature en mise en plan</code>.</li>
-<li>Réglez les options, puis cliquez sur <code>Insérer la nomenclature</code>.</li></ol>
-<h2>Options d’insertion</h2>
-<div class="scroll"><table><thead><tr><th>Option</th><th>Choix</th><th>Par défaut</th></tr></thead><tbody><tr><td>Page (feuille)</td><td>Numéro de page</td><td>1</td></tr><tr><td>Position</td><td>Un des quatre coins</td><td>Haut droit</td></tr><tr><td>Marges</td><td>Horizontale et verticale, en mm</td><td>0 mm</td></tr><tr><td>Hauteur des lignes</td><td>5 à 20 mm</td><td>7 mm</td></tr><tr><td>Colonne Description</td><td>Oui ou non</td><td>Non</td></tr><tr><td>Unité (mm) dans les titres</td><td>Oui ou non</td><td>Non</td></tr><tr><td>Remplacer le tableau de la page</td><td>Oui ou non</td><td>Oui</td></tr></tbody></table></div>
-<footer><div class="scroll"><table><tbody><tr><td><small>Auteur</small>Philippe LEVEQUE</td><td><small>Année</small>2026</td><td><small>Licence</small>MIT</td><td><small>Version</small>0.13.1</td></tr></tbody></table></div>
-<p><small>© 2026 Philippe LEVEQUE. Distribué sous licence MIT.</small></p></footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solidcraft-Nomenclature — Plugin pour Solidcraft</title>
+    <style>
+        :root {
+            --bg-color: #f6f8fa;
+            --card-bg: #ffffff;
+            --text-color: #1f2328;
+            --text-muted: #656d76;
+            --accent-color: #0969da;
+            --accent-hover: #0550ae;
+            --border-color: #d0d7de;
+            --badge-bg: #ddf4ff;
+            --badge-text: #0969da;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0d1117;
+                --card-bg: #161b22;
+                --text-color: #e6edf3;
+                --text-muted: #8b949e;
+                --accent-color: #2f81f7;
+                --accent-hover: #58a6ff;
+                --border-color: #30363d;
+                --badge-bg: #1f2d3d;
+                --badge-text: #58a6ff;
+            }
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+        .btn-download {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-download:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        .card p {
+            margin-bottom: 0.75rem;
+        }
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .stat-item {
+            background-color: var(--bg-color);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.65rem 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+            background-color: var(--bg-color);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .badge {
+            display: inline-block;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 12px;
+        }
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+        ul li, ol li {
+            margin-bottom: 0.5rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2.5rem;
+        }
+        footer p {
+            margin-bottom: 0.35rem;
+        }
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Solidcraft-Nomenclature</h1>
+            <p class="subtitle">Plugin pour <strong>Solidcraft</strong> — Analyse, gestion et insertion de nomenclatures</p>
+            <a href="https://github.com/Philippe-LEV/Solidcraft-Nomenclature/releases" class="btn-download" target="_blank" rel="noopener noreferrer">
+                Télécharger la dernière version (Releases)
+            </a>
+        </header>
+
+        <section class="card">
+            <h2>À quoi sert ce plugin ?</h2>
+            <p>
+                <strong>Solidcraft-Nomenclature</strong> est un plugin pour <strong>Solidcraft</strong> conçu pour faciliter l'analyse et la création de nomenclatures directement depuis vos projets et plans techniques.
+            </p>
+            <ul>
+                <li><strong>Analyse et sélection :</strong> inspectez vos composants (<code>analyse.svg</code>) et sélectionnez ou désélectionnez rapidement les éléments à inclure (<code>check.svg</code>, <code>check-all.svg</code>, <code>uncheck.svg</code>, <code>uncheck-all.svg</code>).</li>
+                <li><strong>Matières et cartouches :</strong> gérez les informations de matériaux (<code>material.svg</code>) et la liaison avec le cartouche (<code>cartouche.svg</code>).</li>
+                <li><strong>Insertion rapide :</strong> insérez la nomenclature structurée directement sur votre plan (<code>insert.svg</code>).</li>
+                <li><strong>Léger et autonome :</strong> basé sur un module WebAssembly (<code>nomenclature.wasm</code>) pour une exécution rapide et fiable.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Informations sur l'archive <code>nomenclature.zip</code></h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Archive</div>
+                    <div class="stat-value">nomenclature.zip</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Taille compressée</div>
+                    <div class="stat-value">85,2 Ko <small>(87 222 o)</small></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Taille décompressée</div>
+                    <div class="stat-value">215,6 Ko <small>(220 802 o)</small></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Éléments</div>
+                    <div class="stat-value">11 entrées</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Contenu du paquet</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fichier / Dossier</th>
+                        <th>Type</th>
+                        <th>Taille</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>nomenclature.wasm</code></td>
+                        <td><span class="badge">Module WebAssembly</span></td>
+                        <td>204 179 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>plugin.json</code></td>
+                        <td><span class="badge">Manifeste</span></td>
+                        <td>12 314 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/</code></td>
+                        <td>Dossier</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/analyse.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>471 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/cartouche.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>657 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/check-all.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>614 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/check.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>425 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/insert.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>491 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/material.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>596 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/uncheck-all.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>622 octets</td>
+                    </tr>
+                    <tr>
+                        <td><code>icons/uncheck.svg</code></td>
+                        <td>Icône SVG</td>
+                        <td>433 octets</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Installation rapide</h2>
+            <ol>
+                <li>Rendez-vous sur la page des <a href="https://github.com/Philippe-LEV/Solidcraft-Nomenclature/releases" target="_blank" rel="noopener noreferrer">Releases GitHub</a>.</li>
+                <li>Téléchargez l'archive <code>nomenclature.zip</code> de la dernière version.</li>
+                <li>Importez ou décompressez le plugin dans le répertoire dédié de <strong>Solidcraft</strong>.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>Licence</h2>
+            <p>
+                Ce plugin est distribué sous <strong>licence MIT</strong>.
+            </p>
+            <p>
+                © 2026 <strong>Philippe LEVEQUE</strong> — Développé avec l'aide de Claude AI.
+            </p>
+        </section>
+
+        <footer>
+            <p>Dépôt GitHub : <a href="https://github.com/Philippe-LEV/Solidcraft-Nomenclature" target="_blank" rel="noopener noreferrer">Philippe-LEV/Solidcraft-Nomenclature</a></p>
+            <p>© 2026 Philippe LEVEQUE · Licence MIT · Réalisé avec l'aide de Claude AI</p>
+        </footer>
+    </div>
+</body>
+</html>

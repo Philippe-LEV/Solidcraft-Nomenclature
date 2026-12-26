@@ -6,15 +6,15 @@
   "version": "0.13.1",
   "licence": "MIT",
   "min_app_version": "0.53.0",
-  "summary": "Création de nomenclature pour les mises en plan : repère, nom, quantité, longueur, largeur, épaisseur, matière et description.",
+  "summary": "Nomenclature : pièces à cocher, colonnes au choix, insertion dans la mise en plan SolidCraft.",
   "description": "README.md",
   "category": "productivity",
   "tags": [
     "nomenclature",
     "bom",
+    "parts-list",
     "drawing",
     "mise-en-plan",
-    "woodwork",
     "woodworking"
   ],
   "permissions": [

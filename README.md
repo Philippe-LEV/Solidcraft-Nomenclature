@@ -1,47 +1,47 @@
-# Nomenclature
+# Nomenclature 0.13.1
 
-![Aperçu de la nomenclature](preview.png)
+Nomenclature : pièces à cocher, colonnes au choix, insertion dans la mise en plan SolidCraft.
 
-Nomenclature : pièces à cocher, colonnes au choix, insertion en mise en plan (page et place au choix).
+![Aperçu](preview.png)
+
+## Fonctions
+
+- Liste des pièces avec quantités et dimensions
+- Cases à cocher pour choisir les pièces
+- Colonnes au choix, français ou anglais
+- Changement de matière et insertion à la page et au coin voulus
 
 ## Installation
 
-1. Téléchargez `nomenclature.zip` depuis la dernière [release](https://github.com).
-2. Dans SolidCraft, ouvrez **Plugins › Install plugin…**.
-3. Sélectionnez `nomenclature.zip`.
+Prérequis : SolidCraft 0.53.0 ou plus récent.
 
-## Utilisation
+- Téléchargez le paquet .zip depuis la page « Releases » du dépôt GitHub.
+- Dans SolidCraft, ouvrez le gestionnaire d’extensions et installez ce paquet (le nom exact du menu peut varier selon la version).
+- Acceptez les autorisations demandées, puis vérifiez que le bouton apparaît dans le ruban « Modèle ».
 
-1. Ouvrez votre conception, puis cliquez sur **Analyser les pièces** (onglet **Model**) pour remplir le panneau **Nomenclature**.
-2. Double-cliquez sur une ligne (`[x]` = incluse) ou utilisez **Cocher la sélection**, **Décocher la sélection**, **Tout cocher** et **Tout décocher**.
-3. Au besoin, cliquez sur **Changer la matière…** (laisser vide reprend la matière des corps).
-4. Cliquez sur **Insérer dans la mise en plan…** ou **Nomenclature en mise en plan** (onglet **Model**).
-5. Réglez la mise en plan (vide = celle ouverte), la page, le coin, les marges horizontale/verticale en mm et la langue des colonnes (**Français** ou **English**), puis validez avec **Insérer la nomenclature**.
-6. Un panneau ancrer reste visible si besoin
+## Documentation
 
-## Colonnes disponibles
+[Mode d’emploi (PDF)](docs/mode-emploi-nomenclature.pdf)
 
-Dimensions affichées en mm.
+## Captures d’écran
 
-| Colonne | Activée par défaut |
-| --- | --- |
-| Repère | Oui |
-| Nom | Oui |
-| Quantité (Qté) | Oui |
-| Longueur | Oui |
-| Largeur | Oui |
-| Épaisseur | Oui |
-| Matière | Oui |
-| Description | Non |
+Captures de l’application.
 
-## Options d'insertion
+### Le panneau de sélection
 
-- **Langue des titres de colonnes** : Français ou English.
-- **Repères 1, 2, 3… sans trou** : renumérote les pièces cochées en continu.
-- **Regrouper les pièces** : fusionne les lignes de même dimension et de même matière.
-- **Remplacer le tableau déjà inséré** : met à jour le tableau existant (activé par défaut).
+![Le panneau de sélection](captures/panneau.png)
+
+### Les options d’insertion
+
+![Les options d’insertion](captures/options.png)
+
+### Un tableau inséré, pièces regroupées
+
+![Un tableau inséré, pièces regroupées](captures/tableau.png)
 
 ## Licence
 
-MIT
+[MIT](LICENSE)
 
+---
+Philippe LEVEQUE · 2026 · avec l’aide de Claude AI
